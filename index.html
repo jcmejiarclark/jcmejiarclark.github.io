@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juan Carlos Mejía</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f13;
+      --surface: #18181f;
+      --border: #2a2a35;
+      --accent: #6c63ff;
+      --accent-dim: #4c45b5;
+      --text: #e2e2ea;
+      --muted: #8888a8;
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2.5rem;
+      background: rgba(15,15,19,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── SECTIONS ── */
+    section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 2rem 4rem;
+    }
+
+    .container { max-width: 900px; width: 100%; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+    }
+
+    /* ── HERO ── */
+    #hero { text-align: left; }
+
+    .hero-subtitle {
+      margin-top: 1.25rem;
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 2.5rem;
+      padding: 0.75rem 1.75rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hero-cta:hover { background: var(--accent-dim); transform: translateY(-1px); }
+
+    .accent { color: var(--accent); }
+
+    /* ── ABOUT ── */
+    #about { background: var(--surface); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text p { color: var(--muted); margin-top: 1rem; font-size: 1.05rem; }
+
+    .about-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .stat { margin-bottom: 1.25rem; }
+    .stat:last-child { margin-bottom: 0; }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-label { font-size: 0.85rem; color: var(--muted); }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .project-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      background: rgba(108,99,255,0.12);
+      border-radius: 4px;
+      padding: 0.2rem 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .project-card p { color: var(--muted); font-size: 0.9rem; }
+
+    .project-links { margin-top: 1.25rem; display: flex; gap: 1rem; }
+    .project-links a {
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .project-links a:hover { text-decoration: underline; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--surface); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+
+    .skill-group {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+    }
+
+    .skill-group h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .skill-list { list-style: none; }
+    .skill-list li {
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding: 0.25rem 0;
+    }
+    .skill-list li::before { content: "→ "; color: var(--accent); }
+
+    /* ── CONTACT ── */
+    .contact-inner {
+      text-align: center;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .contact-inner p {
+      color: var(--muted);
+      margin-top: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .contact-btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-dim); }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { gap: 1.25rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      section { padding: 5rem 1.25rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">JCM</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Experiencia</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container">
+      <div class="section-label">Gerente General · Multibank, Panamá</div>
+      <h1>Juan Carlos<br><span class="accent">Mejía.</span></h1>
+      <p class="hero-subtitle">
+        Ejecutivo con más de 25 años de experiencia en banca, finanzas y medios
+        de pago en Latinoamérica. Reconocido entre las
+        <em>100 mentes más influyentes de Centroamérica.</em>
+      </p>
+      <a href="#contact" class="hero-cta">Get in touch &rarr;</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <div class="section-label">About Me</div>
+          <h2>Liderazgo ejecutivo con impacto regional.</h2>
+          <p>
+            Actualmente Gerente General de Multibank, Panamá, y Presidente de MB Seguros
+            y Multisecurities Casa Corredora. Con más de 25 años liderando operaciones de
+            banca, tarjetas de crédito y medios de pago en Panamá y El Salvador.
+          </p>
+          <p style="margin-top:0.75rem">
+            Anteriormente VP Senior en BAC Credomatic y Gerente General de Credomatic en
+            Panamá y El Salvador, donde llevó la participación de mercado de tarjeta de
+            crédito de la posición 4 a la posición <strong style="color:var(--text)">#1</strong> en emisión y adquirencia.
+            Dominio completo del inglés. Bilingüe.
+          </p>
+        </div>
+        <div class="about-card">
+          <div class="stat">
+            <div class="stat-num">25+</div>
+            <div class="stat-label">Años de experiencia ejecutiva</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">#1</div>
+            <div class="stat-label">Posición de mercado alcanzada en tarjeta de crédito</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">3</div>
+            <div class="stat-label">Países: Panamá · El Salvador · Costa Rica</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-label">Experiencia</div>
+      <h2>Trayectoria profesional.</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <span class="project-tag">Jun 2024 – Presente</span>
+          <h3>Multibank · Panamá</h3>
+          <p>Gerente General de Banco Multibank. Presidente de MB Seguros y Presidente de Multisecurities Casa Corredora.</p>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">Mar 2014 – Jun 2024</span>
+          <h3>BAC Credomatic · Panamá</h3>
+          <p>VP Senior Banca de Personas y Medios de Pago. A cargo de Consumo, BI, Mercadeo, Estrategia, Autos, Hipotecas, Tarjetas, Banca Seguros y Adquirencia.</p>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">Mar 2008 – Mar 2014</span>
+          <h3>Credomatic · Panamá</h3>
+          <p>Gerente General. Llevó la participación de mercado de tarjeta de crédito de la posición #4 a la posición #1 en emisión y de #5 a #1 en adquirencia en 5 años.</p>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">Nov 2000 – Mar 2008</span>
+          <h3>Credomatic · El Salvador</h3>
+          <p>Gerente General. Operativa de Tarjetas de Crédito AMEX, VISA, MasterCard y Diners Club. Gerencia de IBC, CRT e Hispana de Viajes.</p>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">1998 – Mar 2008</span>
+          <h3>AFP Porvenir · El Salvador</h3>
+          <p>Director General. Posicionó la AFP en segundo lugar de mercado e incrementó ingresos en 221%, logrando utilidades 2 años antes de lo presupuestado.</p>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">1995 – 1997</span>
+          <h3>Grupo Poma · El Salvador</h3>
+          <p>Asesoría corporativa. Gerencia General en Cast Products (Grupo IMSA), operaciones en DIDEA (Toyota) y proyecto ESEN.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-label">Skills</div>
+      <h2>Áreas de expertise.</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h4>Liderazgo</h4>
+          <ul class="skill-list">
+            <li>Gerencia General</li>
+            <li>Visión Estratégica</li>
+            <li>Gestión de Equipos</li>
+            <li>Toma de Decisiones</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Banca &amp; Finanzas</h4>
+          <ul class="skill-list">
+            <li>Banca de Personas</li>
+            <li>Tarjetas de Crédito</li>
+            <li>Adquirencia</li>
+            <li>Banca Seguros</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Estrategia</h4>
+          <ul class="skill-list">
+            <li>Desarrollo de Mercado</li>
+            <li>Venta Cruzada</li>
+            <li>Business Intelligence</li>
+            <li>Fusiones y Adquisiciones</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Educación</h4>
+          <ul class="skill-list">
+            <li>M.A.E. · INCAE, 1995</li>
+            <li>B.B.A. Finance · TCU, 1990</li>
+            <li>Español (nativo)</li>
+            <li>Inglés (completo)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="section-label">Contact</div>
+        <h2>Let's work together.</h2>
+        <p>
+          Have a project in mind or just want to say hi? My inbox is always open.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:jcmejiar@gmail.com" class="contact-btn btn-primary">Send Email &rarr;</a>
+          <a href="https://github.com/jcmejia" class="contact-btn btn-ghost">GitHub</a>
+          <a href="https://www.linkedin.com/in/jcmejia" class="contact-btn btn-ghost">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Juan Carlos Mejía · jcmejiar@gmail.com · Panamá</p>
+  </footer>
+
+</body>
+</html>
